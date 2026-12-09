@@ -95,11 +95,27 @@ les noms de jetons de `tokens.h`, qui sont en majuscules a la Bison.
 
 ## 6. Texte des fichiers
 
-- **ASCII uniquement**, y compris dans les commentaires : on ecrit `parametre`
-  et `etat`, sans accent. Cela evite les problemes d'encodage entre Windows,
-  Linux et les terminaux de chacun.
-- fins de ligne **LF**, garanties par `.gitattributes`.
+- **Fichiers source : ASCII uniquement**, y compris dans les commentaires : on
+  ecrit `parametre` et `etat`, sans accent. Cela evite les problemes d'encodage
+  entre Windows, Linux et les terminaux de chacun, qui n'ont pas tous la meme
+  page de code. Concerne `.c`, `.h`, `.l`, `.y`, `.py`, `.ps1`, les `Makefile`
+  et les programmes de test `.course`.
+- **Documentation Markdown : accents autorises.** Un `.md` est lu dans un
+  navigateur ou converti en `.docx`, jamais compile ni affiche dans un
+  terminal : le probleme d'encodage ne s'y pose pas, et le francais correct est
+  accentue. Les tableaux generes peuvent aussi utiliser des fleches.
+- fins de ligne **LF** dans le depot, garanties par `.gitattributes`
+  (`* text=auto eol=lf`). Chacun peut donc avoir du CRLF dans son dossier de
+  travail sans que cela pollue les diffs.
 - langue des commentaires : **francais**.
+
+Verification :
+
+```sh
+python -c "import glob; [open(f,'rb').read().decode('ascii') for p in \
+['src/**/*.c','src/**/*.h','src/**/*.l','src/**/*.y','src/**/*.py','src/**/Makefile',\
+'tests/**/*.c','tests/**/*.ps1','tests/**/*.course'] for f in glob.glob(p,recursive=True)]"
+```
 
 ## 7. Cas particuliers
 
@@ -138,10 +154,15 @@ partent sur `stderr`, le resultat du programme sur `stdout`.
 ## 9. Avant de commiter
 
 ```sh
-cd src/Lexical  && make tests       # doit afficher 37 / 37
-cd tests/syntaxique && powershell -File .\build.ps1 ; powershell -File .\run_tests.ps1
-                                    # bison muet, puis 27 / 27
+cd src/Lexical && make tests        # doit afficher 37 / 37  (mingw32-make sous Windows)
+cd src/Syntaxic && make && make test && make clean   # 0 conflit, 0 avertissement
 git status                          # doit afficher un arbre propre
+```
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\tests\syntaxique\build.ps1
+powershell -ExecutionPolicy Bypass -File .\tests\syntaxique\run_tests.ps1
+                                    # bison muet, puis 28 / 28
 ```
 
 Un message de commit explique **pourquoi**, pas seulement quoi : le `git diff`

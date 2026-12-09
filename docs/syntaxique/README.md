@@ -93,3 +93,13 @@ Person 5 can extend `yyerror`, add `%locations` and scanner location updates,
 or implement recovery with Bison's `error` token after coordinating the
 desired error-reporting behavior. Avoid changing the token names or grammar
 without coordinating with Person 4.
+
+> **Done, 09/12/2026.** Person 5 has since applied five fixes to error
+> reporting in `syntax.y` and `lexic.l`: end-of-file position, recovery with
+> `error PVIRG` on `instr` and `declaration`, an honest final verdict that
+> counts lexical errors, removal of the duplicated `syntax error:`, and
+> unbuffered output so messages appear in order. **No grammar rule, token name
+> or precedence was changed**, and Bison still reports **0 conflicts**. See
+> [CORRECTIFS_P5.md](CORRECTIFS_P5.md) for the before/after measurements and
+> the one side effect (two messages lose their `expecting ...` clause), and
+> [TESTS.md](TESTS.md) for the 28-test suite.

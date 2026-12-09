@@ -54,7 +54,8 @@ Resultats mesures a ce jour :
 
 - analyse lexicale manuelle : **37 / 37** tests
 - grammaire complete dans Bison : **0 conflit**, verifie en executant bison
-- analyse syntaxique : **27 / 27** tests (13 programmes valides, 14 invalides)
+- analyse syntaxique : **28 / 28** tests (13 programmes valides, 15 invalides)
+- compilation des deux phases : **0 avertissement** (`-Wall -Wextra`)
 
 ---
 
@@ -75,7 +76,7 @@ src/
 
 tests/
   lexical/        tests unitaires des modules C
-  syntaxique/     27 programmes de test + scripts de construction
+  syntaxique/     28 programmes de test + scripts de construction
   programmes/     programmes d'exemple en langage course
 ```
 
@@ -114,16 +115,22 @@ pour la partie manuelle.
 ```sh
 cd src/Lexical
 make            # construit ./analyse
-make tests      # lance les quatre tests unitaires
+make tests      # lance les quatre tests unitaires + les 37 tests de reconnaissance
 ```
+
+Sous Windows, MinGW installe `make` sous le nom `mingw32-make` : remplacer
+`make` par `mingw32-make` dans toutes les commandes de cette section.
 
 ### Analyse syntaxique — Linux
 
 ```sh
 cd src/Syntaxic
-make
-make test
+make            # construit ./analyseur
+make test       # le lance sur les deux programmes d'exemple
 ```
+
+Sous Windows, avec `mingw32-make` : le Makefile detecte `C:/winflexbison`
+tout seul (`mingw32-make WFB=D:/wfb` pour un autre emplacement).
 
 ### Analyse syntaxique — Windows
 
@@ -140,7 +147,7 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1
 powershell -ExecutionPolicy Bypass -File .\run_tests.ps1
 ```
 
-Attendu : aucun message de bison, puis `27 / 27 tests reussis`.
+Attendu : aucun message de bison, puis `28 / 28 tests reussis`.
 `build.ps1` n'ecrit jamais dans `src\Syntaxic\` : tout ce qui est engendre va
 dans un sous-dossier `build\`, ignore par git.
 
