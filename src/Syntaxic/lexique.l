@@ -39,6 +39,12 @@ void erreur_lex(const char *message, const char *mot)
 }
 %}
 
+/* noinput / nounput : on n'utilise pas ces deux fonctions, et sans ces options
+   Flex les genere quand meme, ce qui provoque deux avertissements gcc.
+   Pas de noyywrap ici : ce scanner fournit son propre yywrap() en fin de
+   fichier, et noyywrap le remplacerait par une macro, ce qui ne compile pas. */
+%option noinput nounput
+
 lettre   [a-zA-Z]
 chiffre  [0-9]
 idf      {lettre}({lettre}|{chiffre}|_)*

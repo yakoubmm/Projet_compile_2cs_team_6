@@ -94,8 +94,8 @@ tests/
 | Fichier | Role |
 |---|---|
 | `tokens.h` | les 55 codes de jetons, numerotes a partir de 258 |
-| `lexique.l` | scanner Flex autonome : **affiche** la categorie de chaque mot |
-| `lexic.l` | meme scanner, mais **renvoie** les jetons a Bison, avec ligne et colonne |
+| `lexique.l` | scanner Flex autonome : **rend** les jetons de `tokens.h`, sans Bison |
+| `lexic.l` | meme scanner, mais contre `syntax.tab.h`, pour Bison |
 | `syntax.y` | grammaire Bison complete, priorites, `yyerror` |
 | `gen_table.py` | calcule PREMIER / SUIVANT, les items LR(0) et les tables SLR(1) |
 | `manual_parser_table.c/.h` | **engendres** par le script : `ACTION[46][22]`, `GOTO[46][10]` |
@@ -105,6 +105,12 @@ La grammaire Bison couvre **tout** le langage. Le generateur de tables ne
 couvre qu'un **sous-ensemble de 21 regles** (declarations simples,
 affectations, `+ - * /`, parentheses), ce que le sujet autorise explicitement
 pour la partie manuelle.
+
+Les deux scanners ne different que par l'en-tete des codes de jetons :
+`lexique.l` prend `tokens.h` (les codes de la personne 1) et sert sans Bison,
+`lexic.l` prend `syntax.tab.h` engendre par Bison. Les expressions regulieres
+et les messages d'erreur sont les memes. Le pilote du premier est
+`tests/lexical/test_lexique.c`, construit par `make test_lexique`.
 
 ---
 

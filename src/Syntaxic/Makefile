@@ -1,7 +1,8 @@
 # Analyse syntaxique : scanner Flex + analyseur Bison (langage complet)
 #
-#   make            construit ./analyseur
-#   make test       lance l'analyseur sur les programmes d'exemple
+#   make              construit ./analyseur (scanner lexic.l + grammaire syntax.y)
+#   make test         lance l'analyseur sur les programmes d'exemple
+#   make test_lexique  construit le scanner autonome lexique.l + son pilote
 #   make clean
 #
 # Sous Windows, flex et bison ne sont pas installes sous ces noms : c'est
@@ -35,7 +36,8 @@ else
 SUPPR = rm -f
 endif
 
-PROGS = ../../tests/programmes
+PROGS   = ../../tests/programmes
+TESTDIR = ../../tests/lexical
 
 .PHONY: all test clean
 
@@ -55,6 +57,17 @@ test: analyseur
 	./analyseur $(PROGS)/exemple_complet.course
 	./analyseur $(PROGS)/exemple_sous_ensemble.course
 
+# ---- scanner autonome (personne 1) ----
+# lexique.l rend les memes jetons que lexic.l, mais contre tokens.h et non
+# contre syntax.tab.h : il sert sans Bison. La marche a suivre n'etait donnee
+# qu'en commentaire dans le pilote, donc le test n'etait jamais lance.
+# Nom de sortie distinct pour ne pas ecraser le lex.yy.c de l'analyseur.
+lex_lexique.c: lexique.l
+	$(FLEX) -o lex_lexique.c lexique.l
+
+test_lexique: lex_lexique.c $(TESTDIR)/test_lexique.c tokens.h
+	$(CC) $(CFLAGS) -I. lex_lexique.c $(TESTDIR)/test_lexique.c -o test_lexique
+
 # Le `-` en tete laisse passer l'echec quand il n'y a rien a supprimer.
 clean:
-	-$(SUPPR) analyseur analyseur.exe syntax.tab.c syntax.tab.h lex.yy.c *.o *.exe
+	-$(SUPPR) analyseur analyseur.exe syntax.tab.c syntax.tab.h lex.yy.c lex_lexique.c test_lexique test_lexique.exe *.o *.exe
