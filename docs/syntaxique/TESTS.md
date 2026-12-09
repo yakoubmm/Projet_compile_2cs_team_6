@@ -203,7 +203,7 @@ _point_final_manquant.course` fait 9 lignes. L'analyseur rapporte
    dans `lexic.l`, ou un test `yychar == YYEOF` dans `yyerror`.
 
 3. **Verdict final malhonnete — bug confirme.** Voir
-   `bugs_erreurs_lexicales_seules.course` : un programme contenant 2 erreurs
+   `bugs\01_erreurs_lexicales_seules.course` : un programme contenant 2 erreurs
    lexicales mais une structure correcte affiche
    `Syntax analysis successful: program accepted.` et retourne le code 0, alors
    que les 2 erreurs viennent d'etre affichees juste au-dessus. Le compteur

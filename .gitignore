@@ -22,3 +22,6 @@ src/test/syntaxic/build/
 Thumbs.db
 desktop.ini
 *.tmp
+
+# paquet pour le Drive : regenere a la demande, pas du code source
+livrable_drive/
