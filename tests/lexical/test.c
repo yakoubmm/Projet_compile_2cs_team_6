@@ -1,3 +1,16 @@
+/* ========================================================================
+   test.c -- tests des fonctions de base de l'AFN
+
+   Projet : mini-compilateur du langage course
+            ESI, 2CSSIL 2026/2027, equipe 6
+   Phase  : 1. analyse lexicale (version manuelle en C)
+   Auteur : personne 1
+
+   Verifie nouvel_etat, ajouter, classe et l'affichage de l'AFN.
+
+   Compilation : make test_p1 depuis src/Lexical
+   ======================================================================== */
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <assert.h>
@@ -31,12 +44,12 @@ void tester_classe(void)
     assert(classe('!') == '!');
     assert(classe('#') == '#');
 
-    /* Autres caractères */
+    /* Autres caracteres */
     assert(classe(' ') == 'x');
     assert(classe('\t') == 'x');
     assert(classe('@') == 'x');
 
-    /* Retour à la ligne */
+    /* Retour a la ligne */
     assert(classe('\n') == 'n');
 
     printf("TEST classe() : REUSSI\n");

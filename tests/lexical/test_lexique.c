@@ -1,10 +1,17 @@
-/* test_lexique.c
-   Personne 1 : on teste que le lexique renvoie bien les tokens.
+/* ========================================================================
+   test_lexique.c -- affichage des jetons rendus par le scanner Flex
 
-   flex lexique.l
-   gcc lex.yy.c test_lexique.c -o test_lexique
-   ./test_lexique prog.txt
-*/
+   Projet : mini-compilateur du langage course
+            ESI, 2CSSIL 2026/2027, equipe 6
+   Phase  : 2. analyse syntaxique
+   Auteur : personne 1
+
+   Appelle yylex en boucle et affiche le nom de chaque jeton, pour
+   verifier que le scanner et tokens.h sont bien d'accord.
+
+   Compilation : flex lexique.l puis gcc lex.yy.c test_lexique.c -o test_lexique
+   ======================================================================== */
+
 #include <stdio.h>
 #include "tokens.h"
 

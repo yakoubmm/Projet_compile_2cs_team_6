@@ -1,6 +1,6 @@
 --- a/src/Syntaxic/lexic.l
 +++ b/src/Syntaxic/lexic.l
-@@ -11,7 +11,23 @@
+@@ -31,7 +31,23 @@
  int nb_erreur = 0;
  char *nom_fichier = "<input>";
  
@@ -25,7 +25,7 @@
  
  static void erreur_lex(const char *message, const char *mot)
  {
-@@ -38,6 +54,16 @@
+@@ -58,6 +74,16 @@
  \n              { nb_ligne++; nb_col = 1; }
  "#".*           ;
  
@@ -44,7 +44,7 @@
  "tps"           return MC_TPS;
 --- a/src/Syntaxic/syntax.y
 +++ b/src/Syntaxic/syntax.y
-@@ -8,6 +8,16 @@
+@@ -28,6 +28,16 @@
  extern int col_debut;
  extern char *nom_fichier;
  
@@ -61,7 +61,7 @@
  int yylex(void);
  void yyerror(const char *message);
  %}
-@@ -158,6 +168,8 @@
+@@ -178,6 +188,8 @@
  declaration
      : type liste_var PVIRG
      | MC_CONST type IDF EGAL constante PVIRG
@@ -70,7 +70,7 @@
      ;
  
  type
-@@ -202,6 +214,11 @@
+@@ -222,6 +234,11 @@
      | ecriture
      | appel
      | classement
@@ -82,7 +82,7 @@
      ;
  
  affectation
-@@ -306,8 +323,15 @@
+@@ -326,8 +343,15 @@
  
  void yyerror(const char *message)
  {
@@ -99,7 +99,7 @@
              nom_fichier ? nom_fichier : "<input>",
              nb_ligne,
              col_debut,
-@@ -323,6 +347,14 @@
+@@ -343,6 +367,14 @@
  {
      int parse_result;
  
@@ -114,7 +114,7 @@
      if (argc > 2) {
          fprintf(stderr, "Usage: %s [source-file]\n", argv[0]);
          return EXIT_FAILURE;
-@@ -341,11 +373,15 @@
+@@ -361,11 +393,15 @@
      parse_result = yyparse();
      fclose(yyin);
  

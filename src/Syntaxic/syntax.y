@@ -1,4 +1,24 @@
 %{
+/* ========================================================================
+   syntax.y -- grammaire Bison du langage course
+
+   Projet : mini-compilateur du langage course
+            ESI, 2CSSIL 2026/2027, equipe 6
+   Phase  : 2. analyse syntaxique
+   Auteur : personne 4
+
+   Grammaire complete : structure du programme, blocs de declaration,
+   sections, instructions, classify et expressions, avec les priorites
+   et les associativites des operateurs.
+
+   Verifie : LALR(1) sans aucun conflit shift/reduce ni reduce/reduce.
+
+   Cet analyseur ne fait que de la reconnaissance syntaxique : les
+   regles n'ont pas encore d'action semantique.
+
+   Compilation : voir le Makefile, ou tests/syntaxique/build.ps1
+   ======================================================================== */
+
 #include <stdio.h>
 #include <stdlib.h>
 

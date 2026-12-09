@@ -1,3 +1,17 @@
+/* ========================================================================
+   test_thompson.c -- tests de la construction de Thompson
+
+   Projet : mini-compilateur du langage course
+            ESI, 2CSSIL 2026/2027, equipe 6
+   Phase  : 1. analyse lexicale (version manuelle en C)
+   Auteur : personne 2
+
+   Construit et affiche les AFN des six entites lexicales du
+   sous-ensemble, pour verification a la main.
+
+   Compilation : make test_thompson depuis src/Lexical
+   ======================================================================== */
+
 #include <stdio.h>
 #include "analyse.h"
 

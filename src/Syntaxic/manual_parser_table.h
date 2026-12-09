@@ -1,7 +1,17 @@
+/* ========================================================================
+   manual_parser_table.h -- tables ACTION et GOTO du sous-ensemble SLR(1)
+
+   Projet : mini-compilateur du langage course
+            ESI, 2CSSIL 2026/2027, equipe 6
+   Phase  : 2. analyse syntaxique (version manuelle en C)
+   Auteur : personne 2 (fichier ENGENDRE par gen_table.py)
+
+   NE PAS MODIFIER A LA MAIN. Pour changer ce fichier, modifier
+   gen_table.py puis relancer    python gen_table.py
+   ======================================================================== */
+
 #ifndef MANUAL_PARSER_TABLE_H
 #define MANUAL_PARSER_TABLE_H
-
-/* Table SLR(1) generee par gen_table.py - NE PAS MODIFIER A LA MAIN. */
 
 #define NB_STATES      46
 #define NB_TERMINALS   22   /* 21 terminaux + # */

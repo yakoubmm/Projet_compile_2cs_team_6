@@ -1,7 +1,17 @@
+/* ========================================================================
+   manual_parser_table.c -- contenu des tables ACTION et GOTO
+
+   Projet : mini-compilateur du langage course
+            ESI, 2CSSIL 2026/2027, equipe 6
+   Phase  : 2. analyse syntaxique (version manuelle en C)
+   Auteur : personne 2 (fichier ENGENDRE par gen_table.py)
+
+   NE PAS MODIFIER A LA MAIN. Pour changer ce fichier, modifier
+   gen_table.py puis relancer    python gen_table.py
+   ======================================================================== */
+
 #include "manual_parser_table.h"
 #include "tokens.h"
-
-/* Table SLR(1) generee par gen_table.py */
 
 const ActionEntry ACTION[NB_STATES][NB_TERMINALS] = {
     {{SHIFT,2},{ERR,0},{ERR,0},{ERR,0},{ERR,0},{ERR,0},{ERR,0},{ERR,0},{ERR,0},{ERR,0},{ERR,0},{ERR,0},{ERR,0},{ERR,0},{ERR,0},{ERR,0},{ERR,0},{ERR,0},{ERR,0},{ERR,0},{ERR,0},{ERR,0}},  /* 0 */

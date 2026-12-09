@@ -1,3 +1,15 @@
+/* ========================================================================
+   analyse.h -- interface commune des modules de l'analyse lexicale manuelle
+
+   Projet : mini-compilateur du langage course
+            ESI, 2CSSIL 2026/2027, equipe 6
+   Phase  : 1. analyse lexicale (version manuelle en C)
+   Auteur : personne 1
+
+   Constantes, structures, alphabet abstrait a 12 classes et signatures
+   partagees par afn.c, afd.c et main.c.
+   ======================================================================== */
+
 #ifndef ANALYSE_H
 #define ANALYSE_H
 
@@ -8,11 +20,11 @@
 #define MAX_ETATS 200
 #define MAX_TRANS 500
 
-/* Alphabet abstrait utilisé pour construire les automates :
+/* Alphabet abstrait utilise pour construire les automates :
    l : lettre
    c : chiffre
-   _ . : = < > ! # : symboles eux-mêmes
-   x : tout autre caractère sauf le saut de ligne
+   _ . : = < > ! # : symboles eux-memes
+   x : tout autre caractere sauf le saut de ligne
    n : saut de ligne (\n)
 */
 
@@ -25,14 +37,14 @@
    STRUCTURES DE L'AFN
    ===================================================== */
 
-/* Une transition entre deux états de l'AFN */
+/* Une transition entre deux etats de l'AFN */
 typedef struct {
     int de;
     char symbole;
     int vers;
 } Transition;
 
-/* Un AFN est identifié par son état initial et son état final */
+/* Un AFN est identifie par son etat initial et son etat final */
 typedef struct {
     int debut;
     int fin;
@@ -54,16 +66,16 @@ extern int nb_etats;
    Fichier : afn.c
    ===================================================== */
 
-/* Créer un nouvel état et retourner son numéro */
+/* Creer un nouvel etat et retourner son numero */
 int nouvel_etat(void);
 
-/* Ajouter une transition entre deux états */
+/* Ajouter une transition entre deux etats */
 void ajouter(int de, char s, int vers);
 
 /* Afficher les transitions d'un AFN */
 void afficher_afn(AFN a);
 
-/* Convertir un caractère réel en symbole de l'alphabet abstrait */
+/* Convertir un caractere reel en symbole de l'alphabet abstrait */
 char classe(char ch);
 
 
@@ -75,7 +87,7 @@ char classe(char ch);
 /* Construire un AFN pour un symbole */
 AFN symbole(char s);
 
-/* Concaténation de deux AFN */
+/* Concatenation de deux AFN */
 AFN concat(AFN a, AFN b);
 
 /* Union de deux AFN */
@@ -90,15 +102,15 @@ AFN etoile(AFN a);
    Fichier : afd.c
    ===================================================== */
 
-/* Les ensembles d'états sont représentés par des tableaux
+/* Les ensembles d'etats sont representes par des tableaux
    de 0 et de 1 de taille MAX_ETATS.
-   ens[i] = 1 signifie que l'état i appartient à l'ensemble.
+   ens[i] = 1 signifie que l'etat i appartient a l'ensemble.
 */
 
-/* Calculer la fermeture epsilon d'un ensemble d'états */
+/* Calculer la fermeture epsilon d'un ensemble d'etats */
 void epsilon_fermeture(int ens[]);
 
-/* Calculer les états accessibles avec un symbole donné */
+/* Calculer les etats accessibles avec un symbole donne */
 void transiter(int ens[], char s, int resultat[]);
 
 
@@ -115,13 +127,13 @@ void transiter(int ens[], char s, int resultat[]);
 
 extern int afd[MAX_ETATS][NB_CLASSES];
 
-/* Indique si un état de l'AFD est final */
+/* Indique si un etat de l'AFD est final */
 extern int final_afd[MAX_ETATS];
 
-/* Nombre total d'états de l'AFD */
+/* Nombre total d'etats de l'AFD */
 extern int nb_etats_afd;
 
-/* Construire l'AFD à partir d'un AFN */
+/* Construire l'AFD a partir d'un AFN */
 void construire_afd(AFN a);
 
 /* Afficher la table de transition de l'AFD */
@@ -134,8 +146,8 @@ void afficher_afd(void);
    ===================================================== */
 
 /* Retourne :
-   1 si le mot est accepté
-   0 si le mot est rejeté
+   1 si le mot est accepte
+   0 si le mot est rejete
 */
 int reconnaitre(char *mot);
 

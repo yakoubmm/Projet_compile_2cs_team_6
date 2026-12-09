@@ -1,3 +1,15 @@
+/* ========================================================================
+   symtab.h -- table des symboles -- squelette a implementer
+
+   Projet : mini-compilateur du langage course
+            ESI, 2CSSIL 2026/2027, equipe 6
+   Phase  : 3. table des symboles et analyse semantique
+   Auteur : a attribuer
+
+   Les champs et les deux procedures viennent de la section 6 de
+   docs/langage/description_du_langage.docx. symtab.c reste a ecrire.
+   ======================================================================== */
+
 #ifndef SYMTAB_H
 #define SYMTAB_H
 

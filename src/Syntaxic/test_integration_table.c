@@ -1,3 +1,20 @@
+/* ========================================================================
+   test_integration_table.c -- pilote d'essai de la table SLR(1)
+
+   Projet : mini-compilateur du langage course
+            ESI, 2CSSIL 2026/2027, equipe 6
+   Phase  : 2. analyse syntaxique (version manuelle en C)
+   Auteur : personne 3
+
+   Boucle d'analyse ascendante minimale : empiler, decaler, reduire,
+   accepter. Sert a verifier la table engendree par gen_table.py.
+
+   Ce n'est pas encore le module manual_parser.c demande par le plan de
+   travail : il n'y a ni trace des reductions ni reprise sur erreur.
+
+   Compilation : gcc test_integration_table.c manual_parser_table.c lex.yy.c -o essai_table
+   ======================================================================== */
+
 #include <stdio.h>
 #include "tokens.h"
 #include "manual_parser_table.h"

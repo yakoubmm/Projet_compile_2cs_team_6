@@ -1,3 +1,16 @@
+/* ========================================================================
+   test_p4.c -- tests de la construction par sous-ensembles
+
+   Projet : mini-compilateur du langage course
+            ESI, 2CSSIL 2026/2027, equipe 6
+   Phase  : 1. analyse lexicale (version manuelle en C)
+   Auteur : personne 4
+
+   Verifie construire_afd et l'affichage de la table de l'AFD.
+
+   Compilation : make test_p4 depuis src/Lexical
+   ======================================================================== */
+
 #include <stdio.h>
 #include "analyse.h"
 

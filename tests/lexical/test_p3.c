@@ -1,3 +1,16 @@
+/* ========================================================================
+   test_p3.c -- tests de la fermeture epsilon et de la transition
+
+   Projet : mini-compilateur du langage course
+            ESI, 2CSSIL 2026/2027, equipe 6
+   Phase  : 1. analyse lexicale (version manuelle en C)
+   Auteur : personne 3
+
+   Verifie epsilon_fermeture et transiter sur des AFN connus.
+
+   Compilation : make test_p3 depuis src/Lexical
+   ======================================================================== */
+
 #include <stdio.h>
 #include <string.h>
 #include <assert.h>

@@ -1,6 +1,18 @@
-/* tokens.h
-   Personne 1 : les codes des tokens que le lexique renvoie a l'analyseur syntaxique.
-   On commence a 258 comme Bison. */
+/* ========================================================================
+   tokens.h -- codes des jetons rendus par le lexique
+
+   Projet : mini-compilateur du langage course
+            ESI, 2CSSIL 2026/2027, equipe 6
+   Phase  : 2. analyse syntaxique
+   Auteur : personne 1
+
+   Les 55 jetons du langage, numerotes a partir de 258 comme le fait
+   Bison. Le prefixe MC_ evite la collision entre begin et la macro
+   BEGIN de Flex.
+
+   A n'inclure que dans l'analyseur manuel : avec Bison, c'est
+   syntax.tab.h qui definit les memes noms.
+   ======================================================================== */
 
 /* mots cles */
 #define MC_COURSE    258

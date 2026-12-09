@@ -1,3 +1,18 @@
+/* ========================================================================
+   afn.c -- stockage de l'AFN et construction de Thompson
+
+   Projet : mini-compilateur du langage course
+            ESI, 2CSSIL 2026/2027, equipe 6
+   Phase  : 1. analyse lexicale (version manuelle en C)
+   Auteur : personnes 1 et 2
+
+   Table des transitions, classement d'un caractere dans l'alphabet
+   abstrait, et les quatre regles de Thompson : symbole, concatenation,
+   union et fermeture de Kleene.
+
+   Compilation : voir le Makefile de ce dossier
+   ======================================================================== */
+
 #include <stdio.h>
 #include <stdlib.h>
 #include "analyse.h"

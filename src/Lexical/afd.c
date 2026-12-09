@@ -1,3 +1,18 @@
+/* ========================================================================
+   afd.c -- passage de l'AFN a l'AFD
+
+   Projet : mini-compilateur du langage course
+            ESI, 2CSSIL 2026/2027, equipe 6
+   Phase  : 1. analyse lexicale (version manuelle en C)
+   Auteur : personnes 3 et 4
+
+   Fermeture epsilon, transition sur un symbole, puis construction de
+   l'AFD par sous-ensembles. L'AFD obtenu est correct mais pas minimal :
+   la minimisation n'est pas faite.
+
+   Compilation : voir le Makefile de ce dossier
+   ======================================================================== */
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -202,4 +217,3 @@ void afficher_afd(void)
     }
     printf("=========================\n");
 }
-

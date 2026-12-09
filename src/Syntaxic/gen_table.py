@@ -1,5 +1,27 @@
 #!/usr/bin/env python3
-"""Generateur de table SLR(1) - Personne 2. Produit manual_parser_table.h/.c et table_slr.md"""
+# ========================================================================
+#   gen_table.py -- generateur des tables d'analyse SLR(1)
+#
+#   Projet : mini-compilateur du langage course
+#            ESI, 2CSSIL 2026/2027, equipe 6
+#   Phase  : 2. analyse syntaxique (version manuelle en C)
+#   Auteur : personne 2
+#
+#   Calcule PREMIER et SUIVANT, la collection des items LR(0), puis les
+#   tables ACTION et GOTO du sous-ensemble de 21 regles.
+#
+#   Produit, a cote de ce script, manual_parser_table.h et .c, et, dans
+#   docs/syntaxique/, table_slr.md. Ces fichiers ne doivent jamais etre
+#   modifies a la main : on modifie ce script, puis on relance
+#
+#       python gen_table.py
+# ========================================================================
+
+import os
+
+# table_slr.md appartient a la documentation, pas au code source
+_ICI = os.path.dirname(os.path.abspath(__file__))
+DOC_TABLE = os.path.join(_ICI, "..", "..", "docs", "syntaxique", "table_slr.md")
 from collections import OrderedDict
 
 RULES = [
@@ -101,8 +123,19 @@ for n in ALLNT: print(f"  SUIVANT({n}) =", sorted(FOLLOW[n]))
 
 # ---------- Sortie C ----------
 def cell(e): return {"E":"ERR","S":"SHIFT","R":"REDUCE","A":"ACCEPT"}[e[0]], e[1]
-h = ["#ifndef MANUAL_PARSER_TABLE_H","#define MANUAL_PARSER_TABLE_H","",
-"/* Table SLR(1) generee par gen_table.py - NE PAS MODIFIER A LA MAIN. */","",
+# ---------- en-tete normalise des fichiers engendres (docs/CONVENTIONS.md) ----------
+def entete(nom, role):
+    bar = "=" * 72
+    L = [f"{nom} -- {role}", "",
+         "Projet : mini-compilateur du langage course",
+         "         ESI, 2CSSIL 2026/2027, equipe 6",
+         "Phase  : 2. analyse syntaxique (version manuelle en C)",
+         "Auteur : personne 2 (fichier ENGENDRE par gen_table.py)", "",
+         "NE PAS MODIFIER A LA MAIN. Pour changer ce fichier, modifier",
+         "gen_table.py puis relancer    python gen_table.py"]
+    return ["/* " + bar] + ["   " + l if l else "" for l in L] + ["   " + bar + " */", ""]
+
+h = entete("manual_parser_table.h", "tables ACTION et GOTO du sous-ensemble SLR(1)") +     ["#ifndef MANUAL_PARSER_TABLE_H","#define MANUAL_PARSER_TABLE_H","",
 f"#define NB_STATES      {N}", f"#define NB_TERMINALS   {len(TERMS)}   /* 21 terminaux + # */",
 f"#define NB_NONTERMS    {len(NONTERMS)}   /* sans S' */", f"#define NB_RULES       {len(RULES)}", "",
 "enum { ERR = 0, SHIFT, REDUCE, ACCEPT };","",
@@ -123,8 +156,7 @@ h += ["};","",
 "int token_to_col(int token);","","#endif"]
 open("manual_parser_table.h","w",encoding="utf-8").write("\n".join(h)+"\n")
 
-c = ['#include "manual_parser_table.h"','#include "tokens.h"','',
-"/* Table SLR(1) generee par gen_table.py */","",
+c = entete("manual_parser_table.c", "contenu des tables ACTION et GOTO") +     ['#include "manual_parser_table.h"','#include "tokens.h"','',
 "const ActionEntry ACTION[NB_STATES][NB_TERMINALS] = {"]
 for s in range(N):
     c.append("    {" + ",".join("{%s,%d}"%cell(e) for e in ACTION[s]) + "},  /* "+str(s)+" */")
@@ -143,23 +175,23 @@ open("manual_parser_table.c","w",encoding="utf-8").write("\n".join(c)+"\n")
 
 # ---------- Doc ----------
 d = ["# Table SLR(1) - sous-ensemble du manuel (Personne 2)","",
-f"**{N} états, {len(conflicts)} conflit(s).**","",
-"## Grammaire augmentée",""]
-d += [f"{i:2d}. {l} → {' '.join(r)}" for i,(l,r) in enumerate(RULES)]
+f"**{N} \u00e9tats, {len(conflicts)} conflit(s).**","",
+"## Grammaire augment\u00e9e",""]
+d += [f"{i:2d}. {l} \u2192 {' '.join(r)}" for i,(l,r) in enumerate(RULES)]
 d += ["","## Ensembles PREMIER / SUIVANT","","| Non-terminal | PREMIER | SUIVANT |","|---|---|---|"]
 for n in ALLNT: d.append(f"| {n} | {' '.join(sorted(FIRST[n]))} | {' '.join(sorted(x if x!='$' else '#' for x in FOLLOW[n]))} |")
 d += ["","## Collection des items LR(0)",""]
 def it(r,dd):
-    l,rh = RULES[r]; return f"{l} → " + " ".join(rh[:dd]) + " • " + " ".join(rh[dd:])
+    l,rh = RULES[r]; return f"{l} \u2192 " + " ".join(rh[:dd]) + " \u2022 " + " ".join(rh[dd:])
 for s,I in enumerate(states):
     d.append(f"**I{s}**  ")
     for r,dd in sorted(I): d.append(f"- {it(r,dd)}")
-    tr = [f"{X}→I{t}" for (ss,X),t in trans.items() if ss==s]
+    tr = [f"{X}\u2192I{t}" for (ss,X),t in trans.items() if ss==s]
     if tr: d.append(f"- *transitions :* {', '.join(tr)}")
     d.append("")
-d += ["## Table ACTION (s = shift, r = reduce, acc, vide = erreur)","","| état | "+" | ".join("#" if t=="$" else t for t in TERMS)+" |","|"+"---|"*(len(TERMS)+1)]
+d += ["## Table ACTION (s = shift, r = reduce, acc, vide = erreur)","","| \u00e9tat | "+" | ".join("#" if t=="$" else t for t in TERMS)+" |","|"+"---|"*(len(TERMS)+1)]
 for s in range(N):
     d.append(f"| {s} | "+" | ".join({"E":"","S":f"s{e[1]}","R":f"r{e[1]}","A":"acc"}[e[0]] for e in ACTION[s])+" |")
-d += ["","## Table GOTO","","| état | "+" | ".join(NONTERMS)+" |","|"+"---|"*(len(NONTERMS)+1)]
+d += ["","## Table GOTO","","| \u00e9tat | "+" | ".join(NONTERMS)+" |","|"+"---|"*(len(NONTERMS)+1)]
 for s in range(N): d.append(f"| {s} | "+" | ".join("" if g<0 else str(g) for g in GOTO[s])+" |")
-open("table_slr.md","w",encoding="utf-8").write("\n".join(d)+"\n")
+open(DOC_TABLE,"w",encoding="utf-8").write("\n".join(d)+"\n")

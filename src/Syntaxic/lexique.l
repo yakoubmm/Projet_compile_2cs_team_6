@@ -1,4 +1,22 @@
 %{
+/* ========================================================================
+   lexique.l -- scanner Flex autonome
+
+   Projet : mini-compilateur du langage course
+            ESI, 2CSSIL 2026/2027, equipe 6
+   Phase  : 2. analyse syntaxique
+   Auteur : personne 1
+
+   Version qui AFFICHE la categorie de chaque mot, sans analyseur
+   syntaxique. Elle correspond a la section 9 de la description du
+   langage et sert a montrer le decoupage lexical tout seul.
+
+   Pour alimenter Bison, c'est lexic.l qu'il faut utiliser : il rend
+   des jetons au lieu de les afficher.
+
+   Compilation : flex lexique.l puis gcc lex.yy.c -o lexique
+   ======================================================================== */
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>

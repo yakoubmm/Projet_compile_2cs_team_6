@@ -1,3 +1,15 @@
+/* ========================================================================
+   quad.h -- code intermediaire au format quadruplet -- squelette a implementer
+
+   Projet : mini-compilateur du langage course
+            ESI, 2CSSIL 2026/2027, equipe 6
+   Phase  : 5. generation de code intermediaire
+   Auteur : a attribuer
+
+   Format impose par le sujet : (operateur, operande1, operande2,
+   resultat). quad.c reste a ecrire.
+   ======================================================================== */
+
 #ifndef QUAD_H
 #define QUAD_H
 

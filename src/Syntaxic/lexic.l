@@ -1,4 +1,24 @@
 %{
+/* ========================================================================
+   lexic.l -- scanner Flex pour l'analyseur Bison
+
+   Projet : mini-compilateur du langage course
+            ESI, 2CSSIL 2026/2027, equipe 6
+   Phase  : 2. analyse syntaxique
+   Auteur : personne 1
+
+   Memes expressions regulieres que lexique.l, mais chaque regle REND
+   un jeton a yyparse au lieu de l'afficher.
+
+   Tient aussi la position courante (nb_ligne, col_debut) pour que les
+   messages d'erreur donnent la ligne et la colonne du mot fautif.
+
+   Inclut syntax.tab.h, pas tokens.h : avec Bison, c'est l'en-tete
+   engendre qui definit les jetons et YYSTYPE.
+
+   Compilation : voir le Makefile, ou tests/syntaxique/build.ps1
+   ======================================================================== */
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>

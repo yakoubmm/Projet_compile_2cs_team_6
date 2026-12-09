@@ -158,6 +158,13 @@ manuel sans avoir Python.
 
 ---
 
+## Conventions de code
+
+Avant d'ecrire dans ce depot, lire
+[docs/CONVENTIONS.md](docs/CONVENTIONS.md) : en-tete de fichier, bandeaux de
+section, commentaires de fonction, nommage, mise en page, et les trois
+commandes a lancer avant de commiter.
+
 ## Points ouverts
 
 - `manual_parser.c` n'existe pas : l'analyseur manuel SLR(1) se resume a sa

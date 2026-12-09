@@ -1,15 +1,20 @@
-/* =====================================================
-   PERSONNE 5 : reconnaissance des mots, tests, decoupage
-   Fichier : main.c
+/* ========================================================================
+   main.c -- reconnaissance des mots, tests et decoupage d'un texte
 
-   Compilation :
-       gcc afn.c afd.c main.c -o analyse
+   Projet : mini-compilateur du langage course
+            ESI, 2CSSIL 2026/2027, equipe 6
+   Phase  : 1. analyse lexicale (version manuelle en C)
+   Auteur : personne 5
 
-   Utilisation :
-       ./analyse              tests + texte d'exemple
-       ./analyse -v           idem, avec affichage AFN/AFD de chaque entite
-       ./analyse fichier.txt  tests + analyse du fichier donne
-   ===================================================== */
+   Construit un AFD par entite lexicale, reconnait des mots isoles, puis
+   decoupe un texte avec la regle du plus long prefixe.
+
+       ./analyse                  tests et texte d'exemple
+       ./analyse -v               affiche aussi l'AFN et l'AFD
+       ./analyse fichier.txt      analyse d'un fichier
+
+   Compilation : voir le Makefile de ce dossier
+   ======================================================================== */
 
 #include <stdio.h>
 #include <stdlib.h>
