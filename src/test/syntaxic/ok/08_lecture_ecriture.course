@@ -1,0 +1,19 @@
+# couverture : read sur variable et element de tableau, write avec chaines
+course ENTREES_SORTIES;
+tps
+    mark tp[2];
+others
+    int i;
+    real moyenne;
+begin
+section main
+    i := 1;
+    read(i);
+    read(tp[1]);
+    read(tp[i]);
+    moyenne := 10.5;
+    write("resultat");
+    write(moyenne);
+    write("moyenne = ", moyenne, i + 1);
+end
+end.

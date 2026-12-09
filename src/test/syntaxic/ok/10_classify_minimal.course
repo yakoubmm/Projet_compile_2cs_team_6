@@ -1,0 +1,13 @@
+# couverture : classify sans under ni over, seuil negatif
+course CLASSIFY_MINIMAL;
+others
+    int note;
+begin
+section main
+    note := 15;
+    classify note
+        from -5 : write("negatif");
+        from 10 : write("ok");
+    end
+end
+end.

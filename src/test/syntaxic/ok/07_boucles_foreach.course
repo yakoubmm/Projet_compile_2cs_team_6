@@ -1,0 +1,21 @@
+# couverture : foreach simple et imbrique, bornes expressions
+course BOUCLES;
+tps
+    mark tp[3];
+others
+    int i, j, n;
+    real sum;
+begin
+section main
+    sum := 0;
+    n := 3;
+    foreach i in 1..3 do
+        sum := sum + tp[i];
+    end
+    foreach i in 1..n do
+        foreach j in 1..n - 1 do
+            sum := sum + 1;
+        end
+    end
+end
+end.

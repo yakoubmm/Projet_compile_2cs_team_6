@@ -1,0 +1,9 @@
+# attendu : line 9, character 4 -> '.' final manquant  [BUG OUVERT : rapporte line 10]
+course KO_POINT;
+others
+    int a;
+begin
+section main
+    a := 1;
+end
+end

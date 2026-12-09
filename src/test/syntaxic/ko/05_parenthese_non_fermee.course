@@ -1,0 +1,10 @@
+# attendu : line 8, character 16 -> ')' manquante
+course KO_PAREN;
+others
+    int a, b;
+begin
+section main
+    a := 1;
+    b := (a + 1;
+end
+end.

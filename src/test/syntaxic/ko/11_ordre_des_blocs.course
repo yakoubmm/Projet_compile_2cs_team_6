@@ -1,0 +1,11 @@
+# attendu : line 5, character 1 -> l'ordre impose est marks, tps, others
+course KO_ORDRE;
+others
+    int a;
+marks
+    mark td;
+begin
+section main
+    a := 1;
+end
+end.

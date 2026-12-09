@@ -1,0 +1,11 @@
+# attendu : line 7, character 1 -> une section doit contenir au moins une instruction
+course KO_VIDE;
+others
+    int a;
+begin
+section vide
+end
+section main
+    a := 1;
+end
+end.

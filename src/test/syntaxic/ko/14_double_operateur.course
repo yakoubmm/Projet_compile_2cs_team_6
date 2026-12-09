@@ -1,0 +1,11 @@
+# attendu : line 9, character 14 -> deux operateurs qui se suivent
+course KO_OPERATEUR;
+others
+    int a, b, c;
+begin
+section main
+    a := 1;
+    b := 2;
+    c := a + * b;
+end
+end.

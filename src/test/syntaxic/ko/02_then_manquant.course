@@ -1,0 +1,12 @@
+# attendu : line 9, character 9 -> 'then' manquant apres la condition
+course KO_THEN;
+others
+    int a;
+begin
+section main
+    a := 1;
+    if a < 2
+        write("ok");
+    end
+end
+end.

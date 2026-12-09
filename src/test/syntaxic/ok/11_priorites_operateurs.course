@@ -1,0 +1,31 @@
+# couverture : les six niveaux de priorite et les parentheses
+course PRIORITES;
+others
+    const real coef = 0.6;
+    int a, b, c, r;
+    real x;
+    bool p, q;
+begin
+section main
+    a := 1;
+    b := 2;
+    c := 3;
+    r := a + b * c;
+    r := (a + b) * c;
+    r := a - b - c;
+    r := a * b / c;
+    r := a % b;
+    r := -a;
+    r := -a + b;
+    x := (1 - coef) * 10.0 + coef * 20.0;
+    p := true;
+    q := not p;
+    q := not (a < b);
+    q := a < b and b < c;
+    q := a < b or b = c;
+    q := p and q or not p;
+    q := a != b;
+    q := a >= b;
+    q := a <= b;
+end
+end.

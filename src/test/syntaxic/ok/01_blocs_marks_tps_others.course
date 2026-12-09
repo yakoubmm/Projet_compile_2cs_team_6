@@ -1,0 +1,13 @@
+# couverture : les trois blocs de declaration dans l ordre
+course ALL_BLOCS;
+marks
+    mark td, exam;
+tps
+    mark tp[3];
+others
+    int i;
+begin
+section main
+    i := 1;
+end
+end.

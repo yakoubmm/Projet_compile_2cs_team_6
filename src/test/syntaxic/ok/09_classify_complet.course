@@ -1,0 +1,16 @@
+# couverture : classify avec under, plusieurs from, et over
+course CLASSIFY_COMPLET;
+others
+    real raw;
+begin
+section main
+    raw := 12.5;
+    classify raw
+        under   : write("invalid");
+        from 0  : write("fail");
+        from 10 : write("pass");
+        from 14 : write("good");
+        over 20 : write("invalid");
+    end
+end
+end.

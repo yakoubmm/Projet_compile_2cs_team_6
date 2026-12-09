@@ -1,0 +1,12 @@
+# attendu : line 10, character 5 -> classify exige au moins un cas 'from'
+course KO_CLASSIFY;
+others
+    int n;
+begin
+section main
+    n := 5;
+    classify n
+        under : write("bas");
+    end
+end
+end.

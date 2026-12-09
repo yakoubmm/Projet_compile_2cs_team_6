@@ -1,0 +1,12 @@
+# commentaire avant le programme
+course COMMENTAIRES;   # apres l en-tete
+others
+    int a;   # apres une declaration
+begin
+# commentaire seul sur une ligne
+section main
+    a := 1;   # apres une instruction
+    # commentaire entre deux instructions
+    a := a + 1;
+end
+end.

@@ -1,0 +1,12 @@
+# attendu : line 9, character 9 -> 'do' manquant dans le foreach
+course KO_DO;
+others
+    int i, s;
+begin
+section main
+    s := 0;
+    foreach i in 1..3
+        s := s + i;
+    end
+end
+end.

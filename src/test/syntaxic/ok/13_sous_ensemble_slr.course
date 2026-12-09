@@ -1,0 +1,12 @@
+# ce programme doit etre accepte par Bison ET par l analyseur manuel SLR(1)
+course TEST;
+others
+    int a, b;
+    real moy;
+begin
+section main
+    a := 12;
+    b := a * (3 + a);
+    moy := (a + b) / 2;
+end
+end.

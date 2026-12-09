@@ -1,0 +1,20 @@
+# couverture : const, les quatre types, tableaux, constantes negatives
+course CONSTANTES;
+tps
+    mark tp[3];
+others
+    const int limite = 20;
+    const real coef = 0.6;
+    const bool actif = true;
+    const int negatif = -5;
+    const real seuil_bas = -0.5;
+    int i;
+    real x;
+    bool b;
+begin
+section main
+    i := limite;
+    x := coef;
+    b := actif;
+end
+end.

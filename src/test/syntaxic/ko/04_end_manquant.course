@@ -1,0 +1,11 @@
+# attendu : line 11, character 4 -> un 'end' manquant (le if n'est pas ferme)
+course KO_END;
+others
+    int a;
+begin
+section main
+    a := 1;
+    if a < 2 then
+        a := 2;
+end
+end.

@@ -1,0 +1,9 @@
+# attendu : line 7, character 12 -> 12abc est lu comme 12 puis abc
+course KO_COLLE;
+others
+    int a;
+begin
+section main
+    a := 12abc;
+end
+end.

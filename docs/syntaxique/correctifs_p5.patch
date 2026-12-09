@@ -1,0 +1,134 @@
+--- a/src/Syntaxic/lexic.l
++++ b/src/Syntaxic/lexic.l
+@@ -11,7 +11,23 @@
+ int nb_erreur = 0;
+ char *nom_fichier = "<input>";
+ 
+-#define YY_USER_ACTION do { col_debut = nb_col; nb_col += yyleng; } while (0);
++/* CORRECTIF 1 (personne 5) : position de la fin du dernier jeton reellement
++   lu, hors sauts de ligne. Sert a signaler correctement une erreur situee en
++   fin de fichier : yylex() renvoie 0 sans passer par YY_USER_ACTION, donc
++   sans cela nb_ligne et col_debut gardent la position laissee par le dernier
++   saut de ligne et designent une ligne qui n'existe pas. */
++int eof_ligne = 1;
++int eof_col = 1;
++
++#define YY_USER_ACTION                                  \
++    do {                                                \
++        col_debut = nb_col;                             \
++        nb_col += yyleng;                               \
++        if (yyleng > 0 && yytext[0] != '\n') {          \
++            eof_ligne = nb_ligne;                       \
++            eof_col   = nb_col;                         \
++        }                                               \
++    } while (0);
+ 
+ static void erreur_lex(const char *message, const char *mot)
+ {
+@@ -38,6 +54,16 @@
+ \n              { nb_ligne++; nb_col = 1; }
+ "#".*           ;
+ 
++                /* CORRECTIF 1 (personne 5) : avant de rendre la main a
++                   l'analyseur syntaxique, on replace la position sur la fin
++                   du dernier jeton lu, pour que yyerror signale la fin de
++                   fichier au bon endroit. */
++<<EOF>>         {
++                    nb_ligne  = eof_ligne;
++                    col_debut = eof_col;
++                    yyterminate();
++                }
++
+ "course"        return MC_COURSE;
+ "marks"         return MC_MARKS;
+ "tps"           return MC_TPS;
+--- a/src/Syntaxic/syntax.y
++++ b/src/Syntaxic/syntax.y
+@@ -8,6 +8,16 @@
+ extern int col_debut;
+ extern char *nom_fichier;
+ 
++/* CORRECTIF 3 (personne 5) : compteur d'erreurs lexicales tenu par lexic.l.
++   Il doit entrer dans le verdict final, sinon un programme plein d'erreurs
++   lexicales mais de structure correcte est annonce comme accepte. */
++extern int nb_erreur;
++
++/* CORRECTIF 2 (personne 5) : avec la reprise sur erreur, yyparse() peut
++   renvoyer 0 alors que des erreurs ont ete signalees puis rattrapees.
++   On compte donc les erreurs de syntaxe nous-memes. */
++int nb_erreur_syntaxe = 0;
++
+ int yylex(void);
+ void yyerror(const char *message);
+ %}
+@@ -158,6 +168,8 @@
+ declaration
+     : type liste_var PVIRG
+     | MC_CONST type IDF EGAL constante PVIRG
++    /* CORRECTIF 2 (personne 5) : meme reprise dans les blocs de declaration. */
++    | error PVIRG
+     ;
+ 
+ type
+@@ -202,6 +214,11 @@
+     | ecriture
+     | appel
+     | classement
++    /* CORRECTIF 2 (personne 5) : reprise sur erreur. On jette les jetons
++       jusqu'au prochain ';' et on repart, ce qui permet de signaler
++       plusieurs erreurs en une seule execution au lieu de s'arreter a
++       la premiere. */
++    | error PVIRG
+     ;
+ 
+ affectation
+@@ -306,8 +323,15 @@
+ 
+ void yyerror(const char *message)
+ {
++    nb_erreur_syntaxe++;
++
++    /* CORRECTIF 4 (personne 5) : %define parse.error detailed fait deja
++       commencer le message de Bison par "syntax error, unexpected ...".
++       L'ancienne chaine ajoutait un second "syntax error:", le texte
++       s'affichait donc en double. Le format impose par l'enonce
++       (File "...", line N, character C: syntax error) reste respecte. */
+     fprintf(stderr,
+-            "File \"%s\", line %d, character %d: syntax error: %s\n",
++            "File \"%s\", line %d, character %d: %s\n",
+             nom_fichier ? nom_fichier : "<input>",
+             nb_ligne,
+             col_debut,
+@@ -323,6 +347,14 @@
+ {
+     int parse_result;
+ 
++    /* CORRECTIF 5 (personne 5) : le verdict part sur stdout et les
++       diagnostics sur stderr. Sous Windows, les deux flux sont bufferises
++       quand la sortie est redirigee vers un fichier, et ils sont vides a la
++       fin dans un ordre qui place le verdict AVANT les erreurs qu'il resume.
++       On supprime la bufferisation des deux pour garder l'ordre reel. */
++    setvbuf(stdout, NULL, _IONBF, 0);
++    setvbuf(stderr, NULL, _IONBF, 0);
++
+     if (argc > 2) {
+         fprintf(stderr, "Usage: %s [source-file]\n", argv[0]);
+         return EXIT_FAILURE;
+@@ -341,11 +373,15 @@
+     parse_result = yyparse();
+     fclose(yyin);
+ 
+-    if (parse_result == 0) {
++    /* CORRECTIF 3 (personne 5) : le verdict tient compte des erreurs
++       lexicales ET des erreurs de syntaxe rattrapees par la reprise. */
++    if (parse_result == 0 && nb_erreur == 0 && nb_erreur_syntaxe == 0) {
+         printf("Syntax analysis successful: program accepted.\n");
+         return EXIT_SUCCESS;
+     }
+ 
+-    printf("Syntax analysis failed: program rejected.\n");
++    printf("Syntax analysis failed: program rejected: "
++           "%d lexical error(s), %d syntax error(s).\n",
++           nb_erreur, nb_erreur_syntaxe);
+     return EXIT_FAILURE;
+ }

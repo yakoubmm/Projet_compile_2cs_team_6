@@ -1,0 +1,10 @@
+# attendu : line 8, character 5 -> ';' manquant apres a := 12
+course KO_PVIRG;
+others
+    int a, b;
+begin
+section main
+    a := 12
+    b := 3;
+end
+end.

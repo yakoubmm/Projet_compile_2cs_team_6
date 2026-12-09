@@ -1,0 +1,12 @@
+# couverture : declarations -> bloc_tps opt_others
+course TPS_ONLY;
+tps
+    mark tp[5];
+others
+    int i;
+begin
+section main
+    i := 1;
+    read(tp[1]);
+end
+end.

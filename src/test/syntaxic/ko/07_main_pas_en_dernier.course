@@ -1,0 +1,12 @@
+# attendu : line 9, character 1 -> une section apres la section main
+course KO_MAIN;
+others
+    int a;
+begin
+section main
+    a := 1;
+end
+section apres
+    a := 2;
+end
+end.

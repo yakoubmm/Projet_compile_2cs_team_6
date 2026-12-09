@@ -1,0 +1,17 @@
+# couverture : liste_sections, appel de section avec run
+course SECTIONS;
+others
+    int a, b;
+begin
+section premiere
+    a := 1;
+end
+section deuxieme
+    b := 2;
+end
+section main
+    run premiere;
+    run deuxieme;
+    a := a + b;
+end
+end.

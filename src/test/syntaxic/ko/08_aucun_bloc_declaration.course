@@ -1,0 +1,7 @@
+# attendu : line 3, character 1 -> aucun bloc de declaration
+course KO_DECL;
+begin
+section main
+    a := 1;
+end
+end.

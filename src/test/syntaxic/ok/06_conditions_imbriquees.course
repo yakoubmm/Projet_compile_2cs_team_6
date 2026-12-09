@@ -1,0 +1,24 @@
+# couverture : if then end, if then else end, imbrication
+course CONDITIONS;
+others
+    int a, b;
+    bool ok;
+begin
+section main
+    a := 1;
+    b := 2;
+    ok := true;
+    if a < b then
+        write("inferieur");
+    end
+    if ok then
+        if a = b then
+            write("egal");
+        else
+            write("different");
+        end
+    else
+        write("faux");
+    end
+end
+end.

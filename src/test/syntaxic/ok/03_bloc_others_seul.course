@@ -1,0 +1,9 @@
+# couverture : declarations -> bloc_others
+course OTHERS_ONLY;
+others
+    int a;
+begin
+section main
+    a := 0;
+end
+end.

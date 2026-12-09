@@ -1,0 +1,13 @@
+# attendu : line 11, character 16 -> a < b < c interdit (%nonassoc)
+course KO_NONASSOC;
+others
+    int a, b, c;
+    bool r;
+begin
+section main
+    a := 1;
+    b := 2;
+    c := 3;
+    r := a < b < c;
+end
+end.
