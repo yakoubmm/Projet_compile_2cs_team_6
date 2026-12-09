@@ -15,7 +15,7 @@ syntax.tab.h
 *.output
 
 # dossier de build de la personne 5
-src/test/syntaxic/build/
+tests/syntaxique/build/
 
 # ---- fichiers temporaires Word / Windows / OneDrive ----
 ~$*

@@ -9,9 +9,9 @@ It is not the restricted 21-production SLR(1) grammar from section 5.
 - `syntax.y`: complete Bison grammar, token declarations, precedence and parser driver.
 - `lexic.l`: Flex scanner wired to the Bison-generated `syntax.tab.h`.
 - `Makefile`: generation and compilation commands.
-- `exemple_complet.course`: example exercising declarations, sections, instructions,
-  classify and expressions.
-- `exemple_sous_ensemble.course`: small subset example from the specification.
+- `../../tests/programmes/exemple_complet.course`: example exercising declarations,
+  sections, instructions, classify and expressions.
+- `../../tests/programmes/exemple_sous_ensemble.course`: small subset example.
 
 `tokens.h` is not included by the Flex scanner in this build. Bison's generated
 `syntax.tab.h` defines the same token names and the `YYSTYPE` union. The explicit
@@ -51,7 +51,7 @@ These generated files are build outputs; do not edit them manually.
 ## Run
 
 ```sh
-./analyseur exemple_complet.course
+./analyseur ../../tests/programmes/exemple_complet.course
 ./analyseur path/to/your_program.course
 ```
 

@@ -1,0 +1,170 @@
+# Mini-compilateur du langage `course`
+
+Projet de compilation — ESI, 2CSSIL, 2026/2027 — equipe 6.
+
+`course` est un petit langage de gestion des notes d'un module : lire les
+notes de TD, de TP et d'examen, calculer une moyenne, puis donner une mention.
+Sa specification complete est dans
+[docs/langage/description_du_langage.docx](docs/langage/description_du_langage.docx).
+
+```course
+course ALGO;
+marks  mark td, exam;
+tps    mark tp[3];
+others const real coef = 0.6;
+       int i;  real raw, sum;
+begin
+  section average_tps
+    sum := 0;
+    foreach i in 1..3 do  sum := sum + tp[i];  end
+    td := sum / 3;
+  end
+  section main
+    read(exam);
+    run average_tps;
+    raw := (1 - coef) * td + coef * exam;
+    classify raw
+      under   : write("invalid");
+      from 0  : write("fail");
+      from 10 : write("pass");
+      from 14 : write("good");
+      over 20 : write("invalid");
+    end
+  end
+end.
+```
+
+---
+
+## Avancement
+
+Le sujet demande que chaque phase soit realisee **deux fois** : une fois a la
+main en C, pour montrer qu'on maitrise les transformations du cours, puis une
+fois avec l'outil correspondant.
+
+| Phase | A la main en C | Avec l'outil | Etat |
+|---|---|---|---|
+| 1. Analyse lexicale | `src/Lexical/` | Flex — `src/Syntaxic/lexique.l` | ✅ terminee |
+| 2. Analyse syntaxique | `src/Syntaxic/gen_table.py` + tables SLR(1) | Bison — `src/Syntaxic/syntax.y` | 🟡 Bison termine et teste ; l'analyseur manuel n'a pas encore de module `manual_parser.c` |
+| 3. Table des symboles | `src/Semantique/` | — | ❌ squelette seulement |
+| 4. Analyse semantique | `src/Semantique/` | — | ❌ non commencee |
+| 5. Code intermediaire | `src/CodeGen/` | — | ❌ non commencee |
+
+Resultats mesures a ce jour :
+
+- analyse lexicale manuelle : **37 / 37** tests
+- grammaire complete dans Bison : **0 conflit**, verifie en executant bison
+- analyse syntaxique : **27 / 27** tests (13 programmes valides, 14 invalides)
+
+---
+
+## Structure
+
+```
+docs/
+  langage/        specification du langage (la reference), versions archivees
+  lexical/        suivi, schemas des automates, plan de travail
+  syntaxique/     grammaire, plan de travail, table SLR(1), tests, correctifs
+  semantique/     a rediger
+
+src/
+  Lexical/        analyse lexicale manuelle : Thompson, sous-ensembles, reconnaissance
+  Syntaxic/       scanner Flex, grammaire Bison, generateur de table SLR(1)
+  Semantique/     table des symboles et controles semantiques — a ecrire
+  CodeGen/        quadruplets — a ecrire
+
+tests/
+  lexical/        tests unitaires des modules C
+  syntaxique/     27 programmes de test + scripts de construction
+  programmes/     programmes d'exemple en langage course
+```
+
+### `src/Lexical/` — analyse lexicale ecrite a la main
+
+| Fichier | Role |
+|---|---|
+| `analyse.h` | constantes, structures, alphabet abstrait a 12 classes, signatures communes |
+| `afn.c` | stockage de l'AFN, `classe()`, construction de Thompson |
+| `afd.c` | `epsilon_fermeture`, `transiter`, construction par sous-ensembles |
+| `main.c` | `reconnaitre()`, expressions des six entites, 37 tests, decoupage d'un texte |
+
+### `src/Syntaxic/` — scanner et les deux analyseurs
+
+| Fichier | Role |
+|---|---|
+| `tokens.h` | les 55 codes de jetons, numerotes a partir de 258 |
+| `lexique.l` | scanner Flex autonome : **affiche** la categorie de chaque mot |
+| `lexic.l` | meme scanner, mais **renvoie** les jetons a Bison, avec ligne et colonne |
+| `syntax.y` | grammaire Bison complete, priorites, `yyerror` |
+| `gen_table.py` | calcule PREMIER / SUIVANT, les items LR(0) et les tables SLR(1) |
+| `manual_parser_table.c/.h` | **engendres** par le script : `ACTION[46][22]`, `GOTO[46][10]` |
+| `test_integration_table.c` | pilote d'essai de la table — le vrai `manual_parser.c` reste a ecrire |
+
+La grammaire Bison couvre **tout** le langage. Le generateur de tables ne
+couvre qu'un **sous-ensemble de 21 regles** (declarations simples,
+affectations, `+ - * /`, parentheses), ce que le sujet autorise explicitement
+pour la partie manuelle.
+
+---
+
+## Construire et tester
+
+### Analyse lexicale manuelle
+
+```sh
+cd src/Lexical
+make            # construit ./analyse
+make tests      # lance les quatre tests unitaires
+```
+
+### Analyse syntaxique — Linux
+
+```sh
+cd src/Syntaxic
+make
+make test
+```
+
+### Analyse syntaxique — Windows
+
+`flex` et `bison` ne sont pas installes par defaut et WSL2 ne demarre pas sur
+toutes nos machines. On utilise **win_flex_bison**, une archive autonome :
+
+1. telecharger `win_flex_bison-latest.zip` depuis
+   <https://github.com/lexxmark/winflexbison/releases>
+2. l'extraire dans `C:\winflexbison`
+
+```powershell
+cd tests\syntaxique
+powershell -ExecutionPolicy Bypass -File .\build.ps1
+powershell -ExecutionPolicy Bypass -File .\run_tests.ps1
+```
+
+Attendu : aucun message de bison, puis `27 / 27 tests reussis`.
+`build.ps1` n'ecrit jamais dans `src\Syntaxic\` : tout ce qui est engendre va
+dans un sous-dossier `build\`, ignore par git.
+
+---
+
+## Ce qui n'est pas sous controle de version
+
+Les fichiers engendres : `syntax.tab.c`, `syntax.tab.h`, `lex.yy.c`, les
+executables et `tests/syntaxique/build/`. Ils sont reconstruits a chaque
+compilation ; ne les commitez pas et ne les modifiez pas a la main.
+
+`manual_parser_table.c/.h` font exception : ils sont engendres par
+`gen_table.py` mais suivis par git, pour qu'on puisse compiler l'analyseur
+manuel sans avoir Python.
+
+---
+
+## Points ouverts
+
+- `manual_parser.c` n'existe pas : l'analyseur manuel SLR(1) se resume a sa
+  table et a un pilote de 18 lignes. Le test croise entre les deux analyseurs
+  est bloque tant que ce module n'est pas ecrit.
+- Trois correctifs du signalement des erreurs sont prets et testes mais **non
+  appliques**, en attente de relecture :
+  [docs/syntaxique/CORRECTIFS_P5.md](docs/syntaxique/CORRECTIFS_P5.md).
+- `%right` contre `%precedence` pour `MC_NOT` et `UMOINS` : la grammaire ecrite
+  et le document ne disent pas la meme chose.

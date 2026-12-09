@@ -6,7 +6,7 @@ fournir une suite de tests reproductible.
 
 Il ne modifie rien dans `src/Syntaxic/` : la grammaire `syntax.y` (personne 4),
 le lexique `lexic.l` et la table SLR(1) (personnes 2 et 3) restent inchanges.
-Tout ce qui suit est ajoute dans `src/test/syntaxic/`.
+Tout ce qui suit est ajoute dans `tests/syntaxique/`.
 
 ---
 
@@ -26,7 +26,7 @@ desactivee, conflit avec VMware Workstation). La solution retenue est
 powershell -ExecutionPolicy Bypass -File .\build.ps1
 ```
 
-Le script lit `..\..\Syntaxic\syntax.y` et `..\..\Syntaxic\lexic.l`, et ecrit
+Le script lit `..\..\src\Syntaxic\syntax.y` et `..\..\src\Syntaxic\lexic.l`, et ecrit
 `syntax.tab.c`, `syntax.tab.h`, `lex.yy.c` et `analyseur.exe` dans
 `src\test\syntaxic\build\`. Le dossier `src\Syntaxic\` n'est jamais touche.
 
@@ -222,10 +222,10 @@ _point_final_manquant.course` fait 9 lignes. L'analyseur rapporte
 
 ### Divers
 
-- `src/Syntaxic/Makefile` a une cible `test` cassee : elle lance
-  `./analyseur exemple_complet.course`, alors que les fichiers d'exemple sont
-  dans `src/test/`. Le Makefile n'a pas ete corrige ici (fichier de la
-  personne 4) ; `build.ps1` et `run_tests.ps1` le remplacent sous Windows.
+- `src/Syntaxic/Makefile` avait une cible `test` cassee (elle cherchait les
+  programmes d'exemple a cote du Makefile). Corrigee lors de la mise en ordre
+  du depot : elle pointe maintenant vers `tests/programmes/`. Sous Windows,
+  `build.ps1` et `run_tests.ps1` restent la voie normale.
 - Le projet n'est pas sous controle de version. A cinq, c'est un risque.
 
 ---

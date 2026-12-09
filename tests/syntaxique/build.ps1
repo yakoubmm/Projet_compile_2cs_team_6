@@ -21,7 +21,7 @@ param(
 )
 
 $here = $PSScriptRoot
-$src  = Join-Path $here "..\..\Syntaxic"
+$src  = Join-Path $here "..\..\src\Syntaxic"
 
 if (-not (Test-Path $src)) { Write-Error "dossier introuvable : $src"; exit 1 }
 $src = (Resolve-Path $src).Path

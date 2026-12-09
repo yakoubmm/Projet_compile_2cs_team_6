@@ -22,7 +22,7 @@ projet.
 |---|---|
 | `win_bison -Wall -Wcounterexamples` | **0 conflit** (aucun message), comme avant le patch |
 | Compilation `gcc -Wall -Wextra -std=c11` | 0 erreur, 0 avertissement sur le code de l'equipe |
-| Suite de tests `src/test/syntaxic` | **27 / 27** avant et apres |
+| Suite de tests `tests/syntaxique` | **27 / 27** avant et apres |
 | `patch -p1 --dry-run` sur le projet | s'applique proprement |
 
 Le point le plus important : **ajouter les regles `error` n'introduit aucun
@@ -73,7 +73,7 @@ apres :  ko/02 -> line 9, character 9  : unexpected MC_WRITE
 correcte affichait `Syntax analysis successful: program accepted.` et renvoyait
 le code 0, juste apres avoir affiche ces erreurs. Le compteur `nb_erreur` du
 lexique n'etait jamais consulte. Cas reproduit dans
-`src/test/syntaxic/bugs/01_erreurs_lexicales_seules.course`.
+`tests/syntaxique/bugs/01_erreurs_lexicales_seules.course`.
 
 **Correction.** Le verdict tient compte des trois sources : `parse_result`,
 `nb_erreur` (lexique) et `nb_erreur_syntaxe`. Le nombre d'erreurs de chaque
@@ -170,5 +170,5 @@ et dans la section « Bugs ouverts » le fichier
 - Le point `%right` contre `%precedence` pour `MC_NOT` et `UMOINS` reste
   ouvert : c'est une decision de la personne 4, pas un correctif de la
   personne 5.
-- `src/Syntaxic/Makefile` n'est pas touche ; sa cible `test` reste cassee sous
-  Linux. Sous Windows, `build.ps1` et `run_tests.ps1` la remplacent.
+- `src/Syntaxic/Makefile` n'est pas touche par ce patch. Sa cible `test`, qui
+  etait cassee, a ete corrigee separement lors de la mise en ordre du depot.
