@@ -12,6 +12,14 @@ endif
 CFLAGS  ?= -Wall -Wextra -std=c11 -I.
 TESTDIR  = ../../tests/lexical
 
+# `rm` n'existe pas dans le PATH de Windows : sans ce choix, `make clean`
+# echouait sur "CreateProcess failed" en laissant tous les fichiers generes.
+ifeq ($(OS),Windows_NT)
+SUPPR = cmd /c del /q /f
+else
+SUPPR = rm -f
+endif
+
 MODULES  = afn.c afd.c
 
 .PHONY: all tests clean
@@ -34,5 +42,6 @@ tests: test_p1 test_thompson test_p3 test_p4 analyse
 	./test_p4
 	./analyse
 
+# Le `-` en tete laisse passer l'echec quand il n'y a rien a supprimer.
 clean:
-	rm -f analyse test_p1 test_thompson test_p3 test_p4 *.o *.exe
+	-$(SUPPR) analyse test_p1 test_thompson test_p3 test_p4 *.o *.exe

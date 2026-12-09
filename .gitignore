@@ -6,7 +6,11 @@ analyse
 analyseur
 test_p1
 test_thompson
+test_p3
+test_p4
+test_lexique
 test_manual_parser
+test_integration_table
 
 # ---- fichiers generes par Flex et Bison (regeneres par build.ps1 / make) ----
 lex.yy.c

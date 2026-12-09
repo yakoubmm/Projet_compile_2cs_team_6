@@ -137,13 +137,15 @@ typedef struct {
 
 /* L'ordre compte seulement pour departager deux entites qui
    reconnaissent la meme longueur (cela n'arrive pas ici). */
+/* afd, final et nb_etats sont remplis par construire_entite ; on les initialise
+   explicitement pour ne pas laisser -Wmissing-field-initializers nous avertir. */
 static Entite entites[] = {
-    { "intervalle",    re_intervalle },
-    { "affectation",   re_affectation },
-    { "comparaison",   re_comparaison },
-    { "reel",          re_reel },
-    { "entier",        re_entier },
-    { "identificateur", re_identificateur }
+    { "intervalle",     re_intervalle,     {{0}}, {0}, 0 },
+    { "affectation",    re_affectation,    {{0}}, {0}, 0 },
+    { "comparaison",    re_comparaison,    {{0}}, {0}, 0 },
+    { "reel",           re_reel,           {{0}}, {0}, 0 },
+    { "entier",         re_entier,         {{0}}, {0}, 0 },
+    { "identificateur", re_identificateur, {{0}}, {0}, 0 }
 };
 #define NB_ENTITES ((int)(sizeof(entites) / sizeof(entites[0])))
 
