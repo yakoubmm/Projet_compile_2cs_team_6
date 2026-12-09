@@ -1,0 +1,8 @@
+# Normalise les fins de ligne : l'equipe est sur Windows, le depot garde du LF.
+# Evite que chaque personne reecrive un fichier entier juste en l'ouvrant.
+* text=auto eol=lf
+
+# Fichiers binaires : ne jamais convertir
+*.png   binary
+*.pdf   binary
+*.docx  binary

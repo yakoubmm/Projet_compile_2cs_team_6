@@ -1,0 +1,24 @@
+# ---- sorties de compilation ----
+*.exe
+*.o
+*.obj
+analyse
+analyseur
+test_p1
+test_thompson
+test_manual_parser
+
+# ---- fichiers generes par Flex et Bison (regeneres par build.ps1 / make) ----
+lex.yy.c
+syntax.tab.c
+syntax.tab.h
+*.output
+
+# dossier de build de la personne 5
+src/test/syntaxic/build/
+
+# ---- fichiers temporaires Word / Windows / OneDrive ----
+~$*
+Thumbs.db
+desktop.ini
+*.tmp

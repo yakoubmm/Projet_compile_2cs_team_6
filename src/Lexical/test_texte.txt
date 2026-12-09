@@ -1,0 +1,6 @@
+total := 0
+i := 1..10
+average_tps := 3.14
+si td <= 12 alors
+x != y1 ; z >= 7
+_erreur 3. @ :

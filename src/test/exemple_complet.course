@@ -1,0 +1,37 @@
+course ALGO;
+marks
+    mark td[20];
+tps
+    real average_tps;
+others
+    int i, total;
+    const real coef = 0.6;
+begin
+section preparation
+    i := 0;
+    total := 10 + 2 * 3;
+end
+section main
+    i := 1;
+    average_tps := (total + i) / 2;
+    if i < total then
+        write("starting", average_tps);
+    else
+        read(i);
+    end
+    foreach i in 1..10 do
+        total := total + i;
+    end
+    classify total
+        under:
+            write("below");
+        from 10:
+            write("ten or more");
+        from 20.5:
+            write("higher");
+        over 100:
+            write("maximum");
+    end
+    run preparation;
+end
+end.

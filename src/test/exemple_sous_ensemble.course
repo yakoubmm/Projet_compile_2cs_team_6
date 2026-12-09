@@ -1,0 +1,11 @@
+course TEST;
+others
+    int a, b;
+    real moy;
+begin
+section main
+    a := 12;
+    b := a * (3 + a);
+    moy := (a + b) / 2;
+end
+end.

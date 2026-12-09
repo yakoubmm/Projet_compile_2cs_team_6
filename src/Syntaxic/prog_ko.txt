@@ -1,0 +1,8 @@
+course TEST;
+others int a, b;
+begin
+section main
+  a := 12
+  b := a * 3;
+end
+end.
