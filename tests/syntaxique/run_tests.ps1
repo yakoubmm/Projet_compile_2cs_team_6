@@ -2,10 +2,9 @@
     Personne 5 - suite de tests de l'analyse syntaxique.
 
     ok\    : doit etre ACCEPTE  (code de sortie 0)
-    ko\    : doit etre REFUSE   (code de sortie != 0) avec un message au format
-             impose : File "...", line N, character C: syntax error
-    bugs\  : cas qui documentent un bug ouvert ; affiches a part, non comptes
-             dans le total PASS/FAIL.
+    ko\    : doit etre REFUSE   (code de sortie != 0) ET produire au moins un
+             diagnostic au format impose :
+             File "...", line N, character C: <syntax|lexical> error...
 
     Usage :
         powershell -ExecutionPolicy Bypass -File .\run_tests.ps1
@@ -29,6 +28,14 @@ function Invoke-Analyseur([string]$fichier) {
     # cmd /c evite l'enrobage NativeCommandError de PowerShell 5.1 sur stderr
     $lignes = @(cmd /c "`"$Analyseur`" `"$fichier`" 2>&1")
     return @{ Code = $LASTEXITCODE; Lignes = $lignes }
+}
+
+# Le sujet impose le format du diagnostic : on le verifie, pas seulement le
+# code de sortie. Un refus sans message correct est un echec.
+function Test-FormatDiagnostic($lignes) {
+    return [bool]($lignes | Where-Object {
+        $_ -match '^File "[^"]*", line [0-9]+, character [0-9]+: '
+    })
 }
 
 function Get-Diagnostic($lignes) {
@@ -56,6 +63,10 @@ foreach ($dossier in @("ok", "ko")) {
         $r = Invoke-Analyseur $f.FullName
         $accepte = ($r.Code -eq 0)
         $reussi  = ($accepte -eq $attenduAccepte)
+        # un programme refuse doit aussi porter un diagnostic bien forme
+        if (-not $attenduAccepte -and -not $accepte -and -not (Test-FormatDiagnostic $r.Lignes)) {
+            $reussi = $false
+        }
         if ($reussi) { $nbPass++ } else { $nbFail++ }
 
         $resultats += [PSCustomObject]@{
@@ -81,25 +92,6 @@ $resultats | Format-Table Dossier, Fichier, Attendu, Obtenu, Verdict -AutoSize
 Write-Host "Diagnostics produits par les programmes refuses :" -ForegroundColor Cyan
 $resultats | Where-Object { $_.Dossier -eq "ko" } | ForEach-Object {
     Write-Host ("  {0,-42} {1}" -f $_.Fichier, $_.Message)
-}
-
-# ---- bugs connus : affiches, non comptes ----
-$cheminBugs = Join-Path $here "bugs"
-if (Test-Path $cheminBugs) {
-    $fichiersBugs = @(Get-ChildItem -Path $cheminBugs -Filter *.course | Sort-Object Name)
-    if ($fichiersBugs.Count -gt 0) {
-        Write-Host ""
-        Write-Host "Bugs ouverts (non comptes dans le total) :" -ForegroundColor Yellow
-        foreach ($f in $fichiersBugs) {
-            $r = Invoke-Analyseur $f.FullName
-            $verdict = ($r.Lignes | Where-Object { $_ -match "accepted|rejected" } | Select-Object -First 1)
-            Write-Host ("  {0}" -f $f.Name)
-            Write-Host ("     code de sortie = {0} ; {1}" -f $r.Code, $verdict)
-            $r.Lignes | Where-Object { $_ -match "lexical error" } | ForEach-Object {
-                Write-Host ("     {0}" -f (($_ -replace '^File "[^"]*", ', '').Trim()))
-            }
-        }
-    }
 }
 
 $total = $nbPass + $nbFail

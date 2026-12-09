@@ -28,6 +28,16 @@ extern int nb_ligne;
 extern int col_debut;
 extern char *nom_fichier;
 
+/* CORRECTIF 3 (personne 5) : compteur d'erreurs lexicales tenu par lexic.l.
+   Il doit entrer dans le verdict final, sinon un programme plein d'erreurs
+   lexicales mais de structure correcte est annonce comme accepte. */
+extern int nb_erreur;
+
+/* CORRECTIF 2 (personne 5) : avec la reprise sur erreur, yyparse() peut
+   renvoyer 0 alors que des erreurs ont ete signalees puis rattrapees.
+   On compte donc les erreurs de syntaxe nous-memes. */
+int nb_erreur_syntaxe = 0;
+
 int yylex(void);
 void yyerror(const char *message);
 %}
@@ -178,6 +188,8 @@ liste_declarations
 declaration
     : type liste_var PVIRG
     | MC_CONST type IDF EGAL constante PVIRG
+    /* CORRECTIF 2 (personne 5) : meme reprise dans les blocs de declaration. */
+    | error PVIRG
     ;
 
 type
@@ -222,6 +234,11 @@ instr
     | ecriture
     | appel
     | classement
+    /* CORRECTIF 2 (personne 5) : reprise sur erreur. On jette les jetons
+       jusqu'au prochain ';' et on repart, ce qui permet de signaler
+       plusieurs erreurs en une seule execution au lieu de s'arreter a
+       la premiere. */
+    | error PVIRG
     ;
 
 affectation
@@ -326,8 +343,15 @@ expr
 
 void yyerror(const char *message)
 {
+    nb_erreur_syntaxe++;
+
+    /* CORRECTIF 4 (personne 5) : %define parse.error detailed fait deja
+       commencer le message de Bison par "syntax error, unexpected ...".
+       L'ancienne chaine ajoutait un second "syntax error:", le texte
+       s'affichait donc en double. Le format impose par l'enonce
+       (File "...", line N, character C: syntax error) reste respecte. */
     fprintf(stderr,
-            "File \"%s\", line %d, character %d: syntax error: %s\n",
+            "File \"%s\", line %d, character %d: %s\n",
             nom_fichier ? nom_fichier : "<input>",
             nb_ligne,
             col_debut,
@@ -342,6 +366,14 @@ void yyerror(const char *message)
 int main(int argc, char **argv)
 {
     int parse_result;
+
+    /* CORRECTIF 5 (personne 5) : le verdict part sur stdout et les
+       diagnostics sur stderr. Sous Windows, les deux flux sont bufferises
+       quand la sortie est redirigee vers un fichier, et ils sont vides a la
+       fin dans un ordre qui place le verdict AVANT les erreurs qu'il resume.
+       On supprime la bufferisation des deux pour garder l'ordre reel. */
+    setvbuf(stdout, NULL, _IONBF, 0);
+    setvbuf(stderr, NULL, _IONBF, 0);
 
     if (argc > 2) {
         fprintf(stderr, "Usage: %s [source-file]\n", argv[0]);
@@ -361,11 +393,15 @@ int main(int argc, char **argv)
     parse_result = yyparse();
     fclose(yyin);
 
-    if (parse_result == 0) {
+    /* CORRECTIF 3 (personne 5) : le verdict tient compte des erreurs
+       lexicales ET des erreurs de syntaxe rattrapees par la reprise. */
+    if (parse_result == 0 && nb_erreur == 0 && nb_erreur_syntaxe == 0) {
         printf("Syntax analysis successful: program accepted.\n");
         return EXIT_SUCCESS;
     }
 
-    printf("Syntax analysis failed: program rejected.\n");
+    printf("Syntax analysis failed: program rejected: "
+           "%d lexical error(s), %d syntax error(s).\n",
+           nb_erreur, nb_erreur_syntaxe);
     return EXIT_FAILURE;
 }

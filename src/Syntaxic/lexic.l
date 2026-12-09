@@ -31,7 +31,23 @@ int col_debut = 1;
 int nb_erreur = 0;
 char *nom_fichier = "<input>";
 
-#define YY_USER_ACTION do { col_debut = nb_col; nb_col += yyleng; } while (0);
+/* CORRECTIF 1 (personne 5) : position de la fin du dernier jeton reellement
+   lu, hors sauts de ligne. Sert a signaler correctement une erreur situee en
+   fin de fichier : yylex() renvoie 0 sans passer par YY_USER_ACTION, donc
+   sans cela nb_ligne et col_debut gardent la position laissee par le dernier
+   saut de ligne et designent une ligne qui n'existe pas. */
+int eof_ligne = 1;
+int eof_col = 1;
+
+#define YY_USER_ACTION                                  \
+    do {                                                \
+        col_debut = nb_col;                             \
+        nb_col += yyleng;                               \
+        if (yyleng > 0 && yytext[0] != '\n') {          \
+            eof_ligne = nb_ligne;                       \
+            eof_col   = nb_col;                         \
+        }                                               \
+    } while (0);
 
 static void erreur_lex(const char *message, const char *mot)
 {
@@ -42,7 +58,9 @@ static void erreur_lex(const char *message, const char *mot)
 }
 %}
 
-%option noyywrap
+/* noinput / nounput : on n'utilise pas ces deux fonctions, et sans ces options
+   Flex les genere quand meme, ce qui provoque deux avertissements gcc. */
+%option noyywrap noinput nounput
 
 lettre          [a-zA-Z]
 chiffre         [0-9]
@@ -57,6 +75,16 @@ chaine_ouverte  \"[^"\n]*
 [ \t\r]+        ;
 \n              { nb_ligne++; nb_col = 1; }
 "#".*           ;
+
+                /* CORRECTIF 1 (personne 5) : avant de rendre la main a
+                   l'analyseur syntaxique, on replace la position sur la fin
+                   du dernier jeton lu, pour que yyerror signale la fin de
+                   fichier au bon endroit. */
+<<EOF>>         {
+                    nb_ligne  = eof_ligne;
+                    col_debut = eof_col;
+                    yyterminate();
+                }
 
 "course"        return MC_COURSE;
 "marks"         return MC_MARKS;

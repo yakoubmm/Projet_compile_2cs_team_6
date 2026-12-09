@@ -1,0 +1,10 @@
+# attendu : line 5, character 12 -> identificateur trop long (erreur lexicale)
+# attendu : line 8, character 10 -> entier trop grand (erreur lexicale)
+course LEXONLY;
+others
+    int a, un_identificateur_beaucoup_trop_long;
+begin
+section main
+    a := 99999;
+end
+end.

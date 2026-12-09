@@ -1,4 +1,4 @@
-# attendu : line 9, character 4 -> '.' final manquant  [BUG OUVERT : rapporte line 10]
+# attendu : line 9, character 4 -> '.' final manquant (position = fin de fichier)
 course KO_POINT;
 others
     int a;
